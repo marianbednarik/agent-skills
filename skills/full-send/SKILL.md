@@ -3,7 +3,7 @@ name: full-send
 description: 'Use when the user says "full send" to hand off delivery or asks you to take a change through merge unattended. Includes "full send, leave it open". Excludes questions about previous runs and ordinary requests to open a PR.'
 ---
 
-Own the change through merge. If asked to stop before merging, leave the PR ready for the user and disable any auto-merge or queue entry. The user may not see an ordinary chat message until long after you stop.
+Own the change through merge, or through a ready PR if asked to leave it open. The user may not see a chat message until long after you stop.
 
 ## Authority
 
@@ -47,7 +47,7 @@ Fetch and confirm the following on the latest commit immediately before merge:
 - No human review requests changes.
 - The branch is up to date with its base and mergeable.
 
-Use the repo's merge method. With auto-merge or a merge queue, stay until the host reports the PR merged.
+Keep auto-merge and merge queues off until the gate passes and merging is authorized. Disable any existing entry immediately if either condition is missing. If asked to leave the PR open, stop at ready. Otherwise use the repo's merge method and stay until the host confirms the merge.
 
 ## Blockers and handback
 
