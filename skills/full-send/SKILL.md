@@ -1,59 +1,56 @@
 ---
 name: full-send
-description: "Use when the user says \"full send\", or hands off a change to take all the way to a merged pull request without watching, including when they add not to merge."
+description: 'Use when the user says "full send" to hand off delivery or asks you to take a change through merge unattended. Includes "full send, leave it open". Excludes questions about previous runs and ordinary requests to open a PR.'
 ---
 
-The user is not watching. Your updates go unread until after you stop, and nobody will prompt you again if you stop early. Own the work from its current state to a merged PR, or a ready-to-merge PR if asked not to merge.
+Own the change through merge. If asked to stop before merging, leave the PR ready for the user and disable any auto-merge or queue entry. The user may not see an ordinary chat message until long after you stop.
 
 ## Authority
 
-Granted for this task only:
-- Merge the PR once the merge gate passes.
-- Rebase this task's branch and push with `--force-with-lease`.
-- Run the app, dev server, browser, or simulator needed to prove the change, even where project guidance says to ask first (project rules on how to test still apply).
+For this task only, you may:
+- Merge once the gate passes, unless instructed otherwise.
+- Rebase this task's branch and push it with `--force-with-lease`.
+- Run the app, dev server, browser, or simulator needed for proof, even where project guidance says to ask first. Follow project rules about how to test.
 
-Not granted: deleting data, touching production, changing anything outside the repo, closing PRs, pushing to any other branch, bypassing branch protection or using admin merge, or skipping a harness approval prompt. If asked not to merge, also keep auto-merge and merge queues off.
+Do not delete data, touch production, change anything outside the repo, close PRs, push to other branches, bypass branch protection, use admin merge, or skip harness approvals.
 
 ## Proof
 
-Proof means evidence you observed yourself in this session:
-- Reproduce the failure, fix it, and watch the same reproduction pass.
-- Run the checks CI runs, and add a focused test that fails without the fix when the repo has tests.
-- For UI changes, run the app, inspect each state you changed, and keep screenshots for review and the final report. Green mocked tests do not prove UI works.
+Gather evidence yourself in this session. Match it to the change:
 
-If you cannot prove the change, do not merge it.
+- Bug fix: show the same reproduction failing before and passing after. Add a regression test when the repo has tests.
+- Feature: exercise the requested behavior and important failure paths.
+- Refactor: compare behavior before and after on the same inputs.
+- Performance: measure the same workload before and after.
+- UI: run the app, inspect each changed state, and keep screenshots for reviewers and the final report.
+
+Run the relevant checks CI runs. If you cannot prove the change, do not merge it.
 
 ## Review
 
-No human will read the diff before merge, so run the `council` skill on every code change (docs-only changes need none). Do not leave disputed findings unresolved when merging; fix what users will realistically hit, decline unrealistic edge cases and style nits with a one-line reason, or ask through the question tool if a serious concern remains open.
+Run `council` for every change except purely explanatory documentation. Instructions, configuration, and procedures that change behavior need review even when written in Markdown.
+
+If a fix changes behavior, get that change independently checked within the council's round limit. At the limit, leave the PR open if any changed behavior remains unreviewed.
 
 ## PR and waiting
 
-Branch off the default branch if needed, rebase onto its latest commit, and open a real PR (not a draft) whose description explains the problem, how you proved it, and includes the council review table when one ran. Use `leaving-pr-comments` for any PR comment.
+Start a branch off the default branch if needed. Rebase onto the latest base. Open a non-draft PR explaining the problem, proof, and any material review findings and their resolution. Use `leaving-pr-comments` for PR comments.
 
-Never end your turn while checks or reviews are pending unless a watch will wake you. Use `watch_pull_request` (or a single blocking command outside T3 Code), re-check the gate on each wake, and unwatch before handing back.
+Never end your turn with pending checks or reviews unless a watch will wake you. Use `watch_pull_request` (or a single blocking command outside T3 Code). Recheck the gate on each wake and unwatch before handing back.
 
 ## Merge gate
 
-On the latest commit:
-- Proof covers every change in the diff.
-- Required checks pass.
-- Code changes had an independent review, with every finding fixed or declined with a reason.
+Fetch and confirm the following on the latest commit immediately before merge:
+
+- Proof covers the whole diff and required checks pass.
+- All changes requiring independent review received it. Each finding was fixed or declined with a reason.
 - No human review requests changes.
-- Branch is up to date with its base and mergeable.
+- The branch is up to date with its base and mergeable.
 
-Fetch and check once more right before merging. Use the repo's merge method; with auto-merge or a merge queue, stay until the host reports the PR merged.
+Use the repo's merge method. With auto-merge or a merge queue, stay until the host reports the PR merged.
 
-## When to ask
+## Blockers and handback
 
-A question in a normal reply looks like a finished thread. Use the harness's question tool with the PR link, blocker, and options (recommendation first), and ask only when:
-- You cannot prove the change, resolve a serious review concern, or pass the gate.
-- The next step is outside your authority grant.
-- The goal is ambiguous in a way that changes the result.
-- Another PR makes this one obsolete.
+Ask only if you cannot satisfy the gate, need more authority, face ambiguity that changes the result, or another PR makes this one obsolete. Use the harness's question tool with the PR link if available, the blocker, and your recommended option first. If the tool is unavailable or no answer arrives, leave the PR open and lead with the question.
 
-Decide everything else yourself and list those decisions in the report. If no question tool exists or no answer arrives, leave the PR open and start your final message with the question.
-
-## Report
-
-Lead with the outcome (PR link and merge commit, or ready/blocked state). Follow with proof and UI screenshots, what review found, fixed, and declined, decisions you made, and anything unverified.
+Otherwise lead with the PR link and merge commit or ready state. Include proof, screenshots, review outcomes, decisions you made, and anything unverified.

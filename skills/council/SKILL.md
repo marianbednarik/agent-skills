@@ -1,46 +1,42 @@
 ---
 name: council
-description: "Use when the user says \"council\", or asks for a multi-model review or second opinion from multiple models on a PR, diff, plan, or hard problem."
+description: 'Use when the user calls for a council or asks for independent opinions from multiple models on a PR, diff, plan, or hard problem.'
 ---
 
-Get independent judgment from fresh reviewers, catch what you missed, and act on what matters without turning review into a loop or scope creep.
+A request for review alone authorizes inspection and a report in chat. Leave files, commits, and the PR untouched, even if you wrote the change. Only apply fixes or update the PR when the user also asked you to revise or deliver the work.
 
-## Before starting
+## Pick reviewers
 
-If the change is not yours (for example reviewing a colleague's or upstream PR), review only: report findings without editing files, pushing commits, or modifying the PR description.
+In T3 Code, check `orchestrator_capabilities`. Use `delegate_task` in parallel at high reasoning effort or the nearest available level. Pick the latest available model in each family:
 
-For your own code change, fix known issues, address outstanding PR comments, and run relevant checks first. Give the council the updated implementation, not half-finished work. Skip fixes to code the user wants to discard or rethink.
+- Claude: Opus
+- Codex: Sol
+- Antigravity: Neon
 
-## Picking delegates
+Skip the provider you're running on, even if your model isn't listed. Honor an explicit reviewer list instead of the default selection. Report unavailable reviewers without substituting others.
 
-- **In T3 Code:** Call `orchestrator_capabilities`, then use `delegate_task` in parallel from the trusted trio, each on its own provider: the latest **Opus** (Claude), **Sol** (Codex), and **Neon** (Antigravity) at high reasoning effort (or the nearest level offered). Skip your own model family so you get the other two independent families without spending extra usage on your own provider, unless the user explicitly names members to run. If a needed member is unavailable, report it instead of silently substituting.
-- **Outside T3 Code** (Claude Code Desktop, Codex Desktop): Start 1 or 2 fresh-context subagents on the available harness, using your judgment on whether a second angle is worth the tokens (for example correctness and edge cases vs. architecture and simplicity). If no subagent tool is available, review it yourself and note that the review was not independent.
+Outside T3 Code, start one fresh-context subagent, or two if a second angle is worth the cost. If none are available, do the review yourself and disclose that it was not independent.
 
-## Running the review
+## Brief reviewers
 
-Give each delegate the request, diff or material, relevant guidance, and screenshots for UI changes. Keep review delegates read-only, and leave out your own verdict.
+Give each reviewer the request, relevant guidance, and the material to assess. Keep reviewers read-only and leave out your verdict.
 
-Do not wait idle. As each result arrives, check its findings against the code right away. Never edit files while a delegate is still reading the same checkout. If you need to work in parallel, commit a checkpoint first and start delegates with worktree isolation (`isolation: "worktree"` in T3 Code), since a new worktree holds only committed state.
+For plans and open decisions, ask each reviewer for a recommendation, the strongest alternative, and what would change their mind. Report where they disagree, why, and what evidence would settle it. Give your own judgment.
 
-## Weighing findings and rounds
+For implementation reviews, include the diff and its base, checks already run, and screenshots for UI changes. When delivering the change, address known issues and outstanding comments and run checks before review.
 
-Triage every finding yourself regardless of the reviewer's severity label. Fix real bugs, unmet requirements, and issues users will realistically hit. Decline unrealistic edge cases, style preferences, and unnecessary guards in one line. Prefer fixes that delete or narrow code, and fight scope creep.
+Verify findings as they arrive. Never edit a checkout while a reviewer is reading it. To keep editing in parallel, commit a checkpoint first and use separate worktrees (`isolation: "worktree"` in T3 Code). They include only committed changes.
 
-For code reviews, ask each delegate for a score out of 10 and count each full pass as one round. Run another round only if fixes changed behavior or a real finding stayed open, handing delegates the earlier findings and what happened to each (fixed, declined, or disputed). Stop after 2 rounds (4 only for auth, stored data, or concurrency); a round with only minor findings ends early. Escalate still-disputed findings instead of looping.
+## Assess findings
 
-## Reporting results
+Judge each finding by its consequences, regardless of the reviewer's severity label. Report reachable failures, unmet requirements, and real maintenance costs with evidence. Decline unrealistic edge cases, preferences, and unnecessary guards with a brief reason.
 
-If the work is your own PR and the PR is open, put the score table in the PR description (edit the description; do not post a comment for it). Otherwise put it in your final reply, along with what was fixed, declined, and left disputed.
+For review alone, stop after reporting. When delivering, fix confirmed issues within scope. Prefer changes that delete or narrow code.
 
-```markdown
-## Council review
+## Recheck fixes
 
-Rounds: 2
+Count one pass by all reviewers as a round. Run another round only for changed behavior or an unresolved substantive finding. Give reviewers the changes and how you handled earlier findings. Ask them to check those specific points.
 
-| Delegate | Round 1 | Round 2 |
-| --- | --- | --- |
-| Opus | 7/10 | 9/10 |
-| Sol | 8/10 | 10/10 |
-```
+Stop after two rounds, or four for authorization, stored data, or concurrency. Escalate unresolved disagreements at the limit. Identify any behavior changed since the last independent review.
 
-If a delegate gives no score, write `no score`. Do not invent one.
+Report what reviewers found, what was fixed and rechecked, what you declined and why, and what remains open. Omit numerical scores.

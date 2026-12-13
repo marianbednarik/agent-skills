@@ -39,3 +39,13 @@ No probes: Marián judged that synthetic prompts cannot carry the context in whi
 ## Real-use check (2026-11-10)
 
 The [stack sheet](skill-stack-reference-sheet.md#real-use-check-2026-11-10) answers three of the points above: PR waits use `watch_pull_request`, the round budget has not left a loop running or a regression unreviewed in the sessions read, and screenshots reach reviewers. `full-send` has one real run, on a docs-only change, and `leaving-pr-comments` none on the laptop, so both remain untested by use.
+
+## Review authority and unattended delivery (2026-12-13)
+
+The November replacement of `check-work` with `council` made ownership of the diff decide whether the reviewer could edit it. Marián may want an opinion before deciding whether to keep even an agent's own PR. A review alone therefore leaves the checkout and PR untouched. For decisions, surface disagreements and what would settle them. For delivery, report findings and their resolution. Scores had no shared rubric and never decided whether a change could merge.
+
+Keep ordinary delegation in global guidance and model choice with the harness. Only `council` selects the named trio. Skip the current provider because another model on the same provider still consumes the same allowance. For example, Astra on Codex gets Opus and Neon.
+
+`full-send` needs evidence suited to the change. A refactor has no failure to reproduce. A Markdown edit can change the authority of every installed agent. The review exemption covers explanatory text only. If a final fix changes behavior, the round limit still applies and missing independent review blocks merge.
+
+A small tabletop comparison exposed assumptions about refactor proof and reviewer selection. It did not test real delivery. Use the [behavior checks](skill-checks.md) when revisiting these rules.
