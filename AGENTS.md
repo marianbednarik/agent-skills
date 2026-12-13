@@ -8,7 +8,9 @@ Reusable assets in `skills/` and `context/` are authored content, not automatica
 
 On macOS and Linux, `install.sh` links runtime paths to this repository, so edits are live immediately; re-run it when skills are added or removed, shared settings in `context/` change, or `~/.agents/local.md` changes (Codex and Antigravity also need a re-run after `context/AGENTS.md` edits on machines that have `~/.agents/local.md`, since they get a generated combined file). Edit repository copies, not runtime paths. The Hetzner VPS (`agent` user, T3 Code over T3 Connect) runs `install.sh` hourly from cron, which also pulls.
 
-On Windows, where links need admin rights, `install.ps1` copies the same assets (including `~/.copilot/copilot-instructions.md` and `~/.gemini/`) and must be re-run after changes; GitHub Copilot reads skills from `~/.agents/skills/`.
+On Windows, `install.ps1` copies the same assets (including `~/.copilot/copilot-instructions.md` and `~/.gemini/`) and must be re-run after changes. GitHub Copilot reads skills from `~/.agents/skills/`. Each skill root tracks installed copies in `.agent-skills.json`. Retirement removes only unchanged, tracked copies. When updating an active skill, the installer saves differing untracked or locally edited copies in `agent-skills-backups/` beside the skill root.
+
+Run `python3 -m unittest discover -s tests -v` for installer changes. Tests use disposable homes. The PowerShell test needs `powershell` or `pwsh` on PATH. For changes to skill behavior, see [representative requests](research/skill-checks.md).
 
 Machine-local constraints (such as VPS hardware, firewall, and sudo limits) live outside this repository in `~/.agents/local.md` on that machine only, so personal infrastructure never leaks onto the work laptop. When `~/.agents/local.md` exists, `install.sh` imports it in `~/.claude/CLAUDE.md` and writes combined `~/.codex/AGENTS.md` and `~/.gemini/AGENTS.md` files, and `install.ps1` appends it to all four guidance files.
 
