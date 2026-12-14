@@ -38,7 +38,9 @@ Source: Anthropic, "Which Claude model should you build with?" (claude.dev blog,
 
 The November cleanup removed the routing table. Leaving every choice to the harness also left seven fresh-context Codex subagents in the December review running the parent's Astra High settings, including a simple classification task. A follow-up check requested low effort and fresh context without setting a model. The recorded child ran Astra Low. Fresh context and lower cost are separate choices.
 
-Use lighter settings for work the parent can readily verify. For independent reviews, select providers for diversity, then apply Marián's preferred family within each provider. A model catalog can establish availability but may omit the distinctions behind his preferences. Keep the names in [personal guidance](../context/AGENTS.md#delegation) so changing one doesn't require revising skills. A per-task request takes priority. A standing preference allows a disclosed fallback.
+For work the parent can readily verify, use a cheaper model, lower effort, or both. Some harnesses expose only one of those controls.
+
+For independent review, choose different model families first. One service can host several families, and two providers can offer the same model. When the same reviewers are available through different providers, spread usage across separate allowances. Keep Marián's preferred families in [personal guidance](../context/AGENTS.md#delegation) because the catalog may omit the distinctions behind his choices. A standing preference allows a disclosed fallback. An explicit request takes priority.
 
 ### What the harnesses expose
 

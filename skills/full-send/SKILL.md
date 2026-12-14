@@ -3,9 +3,11 @@ name: full-send
 description: 'Use when the user says "full send" to hand off delivery or asks you to take a change through merge unattended. Includes "full send, leave it open". Excludes questions about previous runs and ordinary requests to open a PR.'
 ---
 
-Own the change through merge, or through a ready PR if asked to leave it open. The user may not see a chat message until long after you stop.
+Own delivery through merge. If asked to leave the PR open, satisfy the same gate and stop before merging.
 
 ## Authority
+
+First check for an existing PR. Disable auto-merge if enabled and remove any merge queue entry. Verify both are off before editing, pushing, or waiting. If you can't, stop and report the blocker immediately. Keep both off until the gate passes and merging is authorized.
 
 For this task only, you may:
 - Merge once the gate passes, unless instructed otherwise.
@@ -34,20 +36,20 @@ If a fix changes behavior, get that change independently checked within the coun
 
 ## PR and waiting
 
-Start a branch off the default branch if needed. Rebase onto the latest base. Open a non-draft PR explaining the problem, proof, and any material review findings and their resolution. Use `leaving-pr-comments` for PR comments.
+Branch from the default branch if needed. Rebase onto the latest base. Update the existing PR or open a new one, ready for review. Describe the problem, proof, and resolution of material findings. Use `leaving-pr-comments` for PR comments.
 
 Use the harness's native PR watcher or, if unavailable, a single blocking command that ends on its own. Never write a polling loop. With checks or reviews pending, end your turn only if a watch will wake you. Recheck the gate on each wake and stop watching before handing back.
 
 ## Merge gate
 
-Fetch and confirm the following on the latest commit immediately before merge:
+Fetch and confirm these on the latest commit immediately before merging or handing back a ready PR:
 
 - Proof covers the whole diff and required checks pass.
 - All changes requiring independent review received it. Each finding was fixed or declined with a reason.
 - No human review requests changes.
 - The branch is up to date with its base and mergeable.
 
-Keep auto-merge and merge queues off until the gate passes and merging is authorized. Disable any existing entry immediately if either condition is missing. If asked to leave the PR open, stop at ready. Otherwise use the repo's merge method and stay until the host confirms the merge.
+If merging, use the repo's merge method and stay until the host confirms the merge.
 
 ## Blockers and handback
 
