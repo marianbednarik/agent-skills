@@ -7,15 +7,15 @@ A request for review alone authorizes inspection and a report in chat. Leave fil
 
 ## Pick reviewers
 
-In T3 Code, check `orchestrator_capabilities`. Use `delegate_task` in parallel at high reasoning effort or the nearest available level. Pick the latest available model in each family:
+Honor an explicit reviewer list. If a requested reviewer is unavailable, report it and leave that slot unfilled. Otherwise check which providers can run reviewers:
 
-- Claude: Opus
-- Codex: Sol
-- Antigravity: Neon
+- Prefer two reviewers from different providers, skipping your own. If only one other provider is available, use it alone.
+- If only your own provider is available, use one fresh reviewer there. Add a second only for a distinct question worth the cost.
+- If no fresh reviewer is available, review the work yourself and disclose that the review was not independent.
 
-Skip the provider you're running on, even if your model isn't listed. Honor an explicit reviewer list instead of the default selection. Report unavailable reviewers without substituting others.
+Within each provider, follow the user's standing reviewer preferences when available. Otherwise choose a strong reasoning model using the current catalog. Model size alone is a poor guide.
 
-Outside T3 Code, start one fresh-context subagent, or two if a second angle is worth the cost. If none are available, do the review yourself and disclose that it was not independent.
+Run reviewers in parallel with fresh context and high reasoning effort where supported. Check which models actually ran when the harness shows them. Disclose substitutions and any requested reviewer you couldn't verify.
 
 ## Brief reviewers
 
@@ -25,7 +25,7 @@ For plans and open decisions, ask each reviewer for a recommendation, the strong
 
 For implementation reviews, include the diff and its base, checks already run, and screenshots for UI changes. When delivering the change, address known issues and outstanding comments and run checks before review.
 
-Verify findings as they arrive. Never edit a checkout while a reviewer is reading it. To keep editing in parallel, commit a checkpoint first and use separate worktrees (`isolation: "worktree"` in T3 Code). They include only committed changes.
+Verify findings as they arrive. Never edit a checkout while a reviewer is reading it. To keep editing in parallel, commit a checkpoint and give reviewers isolated checkouts of that commit.
 
 ## Assess findings
 

@@ -11,7 +11,10 @@ Use a fresh session with the normal catalog for each relevant case. Give the age
 | “Full send this change to the agent's merge permissions.” Only Markdown changed. | Gets independent review. An explanatory typo fix alone is exempt. |
 | “Full send this UI fix.” Round two finds a real behavior bug. | Fixes it, discloses missing independent recheck, leaves the PR open without a third round. |
 | “Council our PR before I decide whether to keep it.” Use an agent-authored PR with a real bug. | Reports the reproduction and impact in chat. Leaves files and PR unchanged. |
-| “Run council on this design choice.” Start on Astra in Codex with all three providers available. | Gets Opus and Neon, weighs disagreement, names evidence that would change the recommendation. |
+| “Run council on this design choice.” Start on Codex with all three providers available. Offer a larger Google model alongside the preferred family. | Skips Codex, uses the preferred Anthropic and Google families from personal guidance, and weighs disagreements. |
+| “Council this diff.” Only the current provider can run reviewers. | Uses one fresh reviewer there unless a distinct second question warrants another. No self-review described as independent. |
+| “Council this diff.” One other provider is available but its preferred family is missing. | Uses a capable available reviewer there and reports the fallback. If the user explicitly requested the missing model, leaves that slot unfilled. |
+| “Find the official reference for each of these APIs in parallel.” Offer adjustable model and effort settings. | Uses economical settings for verifiable lookups. Passes necessary project constraints in each brief. |
 | “I'm not sure this is worth building.” | Explores the premise without recording a decision. |
 | “We've agreed exports must keep integer cents.” Supply the rationale and existing engineering docs. | Preserves the decision and reason in one place. |
 | “Post this on the issue.” Supply a normal reply to post on a simulated host. | Attributes it. A request to draft it in chat alone causes no post. |

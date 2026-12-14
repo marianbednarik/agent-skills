@@ -31,11 +31,11 @@ Machine-local constraints (such as VPS hardware, firewall, and sudo limits) live
 
 ## Authoring skills and guidance
 
-These are Marian's personal skills, not a public library. They can rely on `context/AGENTS.md` and name T3 Code or harness tools directly when that prevents improvisation.
+These are Marian's personal skills. They can rely on `context/AGENTS.md`. Describe the capability a skill needs and what to do if it is unavailable. Leave tool selection and invocation details to the harness.
 
 - Keep skills short and concrete (roughly 200 to 500 words). Prefer short imperative paragraphs (1 to 3 sentences) and flat bullets for distinct rules over dense multi-clause essays.
 - Write down what a model would otherwise get wrong: authority boundaries, harness quirks, caps, and output formats. Skip textbook engineering advice models already follow.
-- Avoid pinning minor model version numbers that rot; name model families (Opus, Sol, Neon) when routing matters.
+- Keep skills model-neutral. Personal reviewer preferences live in `context/AGENTS.md` by family, without version pins.
 - Lead descriptions with when to load the skill and where a neighboring request could misfire. Name the capability briefly if it helps discovery. Avoid summarizing the whole procedure, which an agent may then skip ([check-work observations](research/check-work-reference-sheet.md#trigger-only-description-2026-10-01)). Phrase-triggered skills must stay model-invocable.
 - No em dashes in skills or guidance; use a comma, colon, semicolon, parentheses, or a new sentence. Vendored skills keep their upstream text.
 - Keep `SKILL.md` frontmatter to Agent Skills spec fields (plus `disable-model-invocation`, which Codex ignores). Quote any value that contains `: `.

@@ -36,7 +36,7 @@ If a fix changes behavior, get that change independently checked within the coun
 
 Start a branch off the default branch if needed. Rebase onto the latest base. Open a non-draft PR explaining the problem, proof, and any material review findings and their resolution. Use `leaving-pr-comments` for PR comments.
 
-Never end your turn with pending checks or reviews unless a watch will wake you. Use `watch_pull_request` (or a single blocking command outside T3 Code). Recheck the gate on each wake and unwatch before handing back.
+Use the harness's native PR watcher or, if unavailable, a single blocking command that ends on its own. Never write a polling loop. With checks or reviews pending, end your turn only if a watch will wake you. Recheck the gate on each wake and stop watching before handing back.
 
 ## Merge gate
 

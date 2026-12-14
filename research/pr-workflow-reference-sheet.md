@@ -44,7 +44,7 @@ The [stack sheet](skill-stack-reference-sheet.md#real-use-check-2026-11-10) answ
 
 The November replacement of `check-work` with `council` made ownership of the diff decide whether the reviewer could edit it. Marián may want an opinion before deciding whether to keep even an agent's own PR. A review alone therefore leaves the checkout and PR untouched. For decisions, surface disagreements and what would settle them. For delivery, report findings and their resolution. Scores had no shared rubric and never decided whether a change could merge.
 
-Keep ordinary delegation in global guidance and model choice with the harness. Only `council` selects the named trio. Skip the current provider because another model on the same provider still consumes the same allowance. For example, Astra on Codex gets Opus and Neon.
+Prefer reviewers from other providers when available. Another model on the same provider still consumes the same allowance. On a single-provider harness, a separate reviewer with fresh context can still spot mistakes. The [delegation sheet](delegation-reference-sheet.md#portable-delegation-2026-12-14) covers model preferences and harness differences.
 
 `full-send` needs evidence suited to the change. A refactor has no failure to reproduce. A Markdown edit can change the authority of every installed agent. The review exemption covers explanatory text only. If a final fix changes behavior, the round limit still applies and missing independent review blocks merge.
 
