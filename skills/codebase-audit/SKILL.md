@@ -34,7 +34,7 @@ Read recorded project decisions first so you do not flag a deliberate choice wit
 
 Report in conversation (write a file only if asked). Lead with a short verdict on the codebase's state and the first move you recommend.
 
-List only findings worth acting on, merged by root cause, small enough to land individually, and ordered by payoff against effort and risk. For each:
+Group findings by root cause and rank them by payoff against effort and risk. Break large fixes into steps that can land independently, or explain why they must land together. For each finding, include:
 - What and where, and what it costs today.
 - Concrete evidence.
 - Proposed change and how to verify behavior.
