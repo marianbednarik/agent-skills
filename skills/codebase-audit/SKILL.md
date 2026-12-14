@@ -18,7 +18,9 @@ Prefer structural fixes (delete, merge, collapse a layer, move a rule to its own
 
 ## Calibration
 
-Keep a finding only if the user would plausibly act on it. Skip style a linter could catch, theoretical risks, rigor beyond the project's maturity, uniformity for its own sake, splitting cohesive code, merging things that only look alike, undoing a deliberate choice, or working layouts that just look unfamiliar.
+Keep findings with a material cost and a credible improvement, even when the fix is expensive. Explain the tradeoff so the user can decide.
+
+Skip style a linter could catch, theoretical risks, rigor beyond the project's maturity, uniformity for its own sake, splitting cohesive code, merging things that only look alike, or working layouts that just look unfamiliar.
 
 On the other side, do not skim and call a messy area "mostly fine", or fill the report with nits while missing structural cost. Finding little after a real look is a good result; say so plainly.
 

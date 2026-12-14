@@ -9,6 +9,8 @@ Surface what made the work harder or slower than it needed to be, especially fri
 
 Do not rely on memory; it is compressed and misses what subagents or background tasks hit. Inspect the session transcript and any subagent or background logs the harness keeps, looking for failed tool calls, retries, fallbacks, and abandoned approaches. Start from anything the user pointed at, using the current session unless another is named.
 
+If records are missing, say what you could inspect and what remains unknown.
+
 ## What counts
 
 Focus on high-signal friction, most costly first:
@@ -22,7 +24,9 @@ Skip routine noise: normal test failures, empty searches, or a quick retry that 
 
 ## Check recurrence
 
-Do a quick targeted search of earlier sessions for the specific error or procedure (do not scan everything, and stop if logs are unavailable or slow to parse). When a workaround or throwaway script looks likely to recur, ask the user; they often know before the logs show it. One-off slips rarely need a rule; recurring mistakes do. Before proposing a new rule, check whether existing guidance already covers it and failed anyway.
+Search earlier sessions briefly for the specific error or procedure. Stop if logs are unavailable or slow to parse. If a workaround looks reusable, propose keeping it. Ask about future use only when the answer would change your recommendation.
+
+One-off slips rarely need a rule. Before proposing a new rule, check whether existing guidance already covers it and failed anyway.
 
 ## Where fixes go
 

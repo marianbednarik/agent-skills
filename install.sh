@@ -43,7 +43,7 @@ install_guidance() { # install_guidance <target>
   if [ -f "$local_md" ]; then
     if [ -L "$target" ] || [ ! -e "$target" ] || [ "$is_generated" -eq 1 ]; then
       mkdir -p "$(dirname "$target")"
-      tmp="$target.tmp"
+      tmp=$(mktemp "$target.XXXXXX")
       {
         printf '%s\n\n' "$gen_marker"
         cat "$repo/context/AGENTS.md"
@@ -70,20 +70,6 @@ install_guidance() { # install_guidance <target>
   fi
 }
 
-# Codex reads ~/.agents/skills; Claude Code reads ~/.claude/skills;
-# Antigravity reads ~/.gemini/config/skills.
-echo "Skills"
-for root in "$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.gemini/config/skills"; do
-  for skill in "$repo"/skills/*/; do
-    link "${skill%/}" "$root/$(basename "$skill")"
-  done
-  for entry in "$root"/*; do
-    case $(readlink "$entry" 2>/dev/null || true) in
-      "$repo"/skills/*) [ -e "$entry" ] || { rm "$entry"; echo "  removed  $entry"; } ;;
-    esac
-  done
-done
-
 # Codex and Antigravity link context/AGENTS.md directly unless ~/.agents/local.md
 # exists, in which case both files are combined into a generated AGENTS.md.
 # Claude Code imports context/AGENTS.md (and ~/.agents/local.md when present).
@@ -94,30 +80,62 @@ install_guidance "$HOME/.gemini/AGENTS.md"
 claude_md="$HOME/.claude/CLAUDE.md"
 import="@$repo/context/AGENTS.md"
 local_import="@$local_md"
-if grep -qs "^@.*/context/AGENTS\.md" "$claude_md"; then
-  if [ -f "$local_md" ] && ! grep -qs "^@.*/\.agents/local\.md" "$claude_md"; then
+header="<!-- Canonical source: ${import#@} (shared with Codex). Edit it there. -->"
+previous_repo="$repo"
+
+# Only retarget a matching header and import we wrote. Preserve personal notes.
+if [ -f "$claude_md" ] && [ ! -L "$claude_md" ]; then
+  old_import=$(sed -n '2p' "$claude_md")
+  old_header="<!-- Canonical source: ${old_import#@} (shared with Codex). Edit it there. -->"
+  case "$old_import" in
+    @*/context/AGENTS.md)
+      if [ "$old_import" != "$import" ] && [ "$(head -n 1 "$claude_md")" = "$old_header" ]; then
+        old_path=${old_import#@}
+        previous_repo=${old_path%/context/AGENTS.md}
+        tmp=$(mktemp "$claude_md.XXXXXX")
+        { printf '%s\n%s\n' "$header" "$import"; tail -n +3 "$claude_md"; } > "$tmp"
+        mv "$tmp" "$claude_md"
+        echo "  updated  $claude_md (new checkout)"
+      fi ;;
+  esac
+fi
+
+if [ -L "$claude_md" ]; then
+  echo "  skipped  $claude_md (user-managed link)" >&2
+elif [ ! -e "$claude_md" ]; then
+  mkdir -p "$(dirname "$claude_md")"
+  printf '%s\n%s\n' "$header" "$import" > "$claude_md"
+  echo "  wrote    $claude_md"
+elif ! grep -Fqsx "$import" "$claude_md"; then
+  echo "  skipped  $claude_md (add the line: $import)" >&2
+fi
+
+if [ ! -L "$claude_md" ] && grep -Fqsx "$import" "$claude_md"; then
+  if [ -f "$local_md" ] && ! grep -Fqsx "$local_import" "$claude_md"; then
+    if [ -n "$(tail -c 1 "$claude_md")" ]; then printf '\n' >> "$claude_md"; fi
     printf '%s\n' "$local_import" >> "$claude_md"
     echo "  updated  $claude_md (added $local_md)"
-  elif [ ! -f "$local_md" ] && grep -qs "^@.*/\.agents/local\.md" "$claude_md"; then
-    tmp="$claude_md.tmp"
-    grep -v "^@.*/\.agents/local\.md" "$claude_md" > "$tmp"
+  elif [ ! -f "$local_md" ] && grep -Fqsx "$local_import" "$claude_md"; then
+    tmp=$(mktemp "$claude_md.XXXXXX")
+    grep -Fvx "$local_import" "$claude_md" > "$tmp"
     mv "$tmp" "$claude_md"
     echo "  updated  $claude_md (removed missing $local_md)"
-  else
-    echo "  ok       $claude_md"
   fi
-elif [ -e "$claude_md" ]; then
-  echo "  skipped  $claude_md (add the line: $import)" >&2
-else
-  mkdir -p "$(dirname "$claude_md")"
-  {
-    printf '%s\n%s\n' "<!-- Canonical source: $repo/context/AGENTS.md (shared with Codex). Edit it there. -->" "$import"
-    if [ -f "$local_md" ]; then
-      printf '%s\n' "$local_import"
-    fi
-  } > "$claude_md"
-  echo "  wrote    $claude_md"
 fi
+
+# Codex reads ~/.agents/skills; Claude Code reads ~/.claude/skills;
+# Antigravity reads ~/.gemini/config/skills.
+echo "Skills"
+for root in "$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.gemini/config/skills"; do
+  for skill in "$repo"/skills/*/; do
+    link "${skill%/}" "$root/$(basename "$skill")"
+  done
+  for entry in "$root"/*; do
+    case $(readlink "$entry" 2>/dev/null || true) in
+      "$repo"/skills/*|"$previous_repo"/skills/*) [ -e "$entry" ] || { rm "$entry"; echo "  removed  $entry"; } ;;
+    esac
+  done
+done
 
 # Both harnesses write their config files themselves, so merge the shared keys
 # in rather than linking; keys the harness adds stay.

@@ -8,7 +8,9 @@ Reusable assets in `skills/` and `context/` are authored content, not automatica
 
 On macOS and Linux, `install.sh` links runtime paths to this repository, so edits are live immediately; re-run it when skills are added or removed, shared settings in `context/` change, or `~/.agents/local.md` changes (Codex and Antigravity also need a re-run after `context/AGENTS.md` edits on machines that have `~/.agents/local.md`, since they get a generated combined file). Edit repository copies, not runtime paths. The Hetzner VPS (`agent` user, T3 Code over T3 Connect) runs `install.sh` hourly from cron, which also pulls.
 
-On Windows, where links need admin rights, `install.ps1` copies the same assets (including `~/.copilot/copilot-instructions.md` and `~/.gemini/`) and must be re-run after changes; GitHub Copilot reads skills from `~/.agents/skills/`.
+On Windows, `install.ps1` copies the same assets (including `~/.copilot/copilot-instructions.md` and `~/.gemini/`) and must be re-run after changes. GitHub Copilot reads skills from `~/.agents/skills/`. Each skill root tracks installed copies in `.agent-skills.json`. Retirement removes only unchanged, tracked copies. When updating an active skill, the installer saves differing untracked or locally edited copies in `agent-skills-backups/` beside the skill root.
+
+Run `python3 -m unittest discover -s tests -v` for installer changes. Tests use disposable homes. The PowerShell test needs `powershell` or `pwsh` on PATH. For changes to skill behavior, see [representative requests](research/skill-checks.md).
 
 Machine-local constraints (such as VPS hardware, firewall, and sudo limits) live outside this repository in `~/.agents/local.md` on that machine only, so personal infrastructure never leaks onto the work laptop. When `~/.agents/local.md` exists, `install.sh` imports it in `~/.claude/CLAUDE.md` and writes combined `~/.codex/AGENTS.md` and `~/.gemini/AGENTS.md` files, and `install.ps1` appends it to all four guidance files.
 
@@ -29,12 +31,12 @@ Machine-local constraints (such as VPS hardware, firewall, and sudo limits) live
 
 ## Authoring skills and guidance
 
-These are Marian's personal skills, not a public library. They can rely on `context/AGENTS.md` and name T3 Code or harness tools directly when that prevents improvisation.
+These are Marian's personal skills. They can rely on `context/AGENTS.md`. Describe the capability a skill needs and what to do if it is unavailable. Leave tool selection and invocation details to the harness.
 
 - Keep skills short and concrete (roughly 200 to 500 words). Prefer short imperative paragraphs (1 to 3 sentences) and flat bullets for distinct rules over dense multi-clause essays.
 - Write down what a model would otherwise get wrong: authority boundaries, harness quirks, caps, and output formats. Skip textbook engineering advice models already follow.
-- Avoid pinning minor model version numbers that rot; name model families (Opus, Sol, Neon) when routing matters.
-- Descriptions say when to load the skill, not what it does: situations, phrases, and boundaries where a neighboring request could misfire. An agent that reads a summary of the action thinks it already knows the skill and skips it ([check-work sheet](research/check-work-reference-sheet.md#trigger-only-description-2026-10-01)). Phrase-triggered skills must stay model-invocable.
+- Keep skills model-neutral. Personal reviewer preferences live in `context/AGENTS.md` by family, without version pins.
+- Lead descriptions with when to load the skill and where a neighboring request could misfire. Name the capability briefly if it helps discovery. Avoid summarizing the whole procedure, which an agent may then skip ([check-work observations](research/check-work-reference-sheet.md#trigger-only-description-2026-10-01)). Phrase-triggered skills must stay model-invocable.
 - No em dashes in skills or guidance; use a comma, colon, semicolon, parentheses, or a new sentence. Vendored skills keep their upstream text.
 - Keep `SKILL.md` frontmatter to Agent Skills spec fields (plus `disable-model-invocation`, which Codex ignores). Quote any value that contains `: `.
 - Add supporting files only when they materially improve execution. Keep `AGENTS.md` files focused on durable intent, non-obvious setup, and source of truth.

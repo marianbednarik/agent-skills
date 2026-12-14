@@ -8,8 +8,8 @@
 # Optional machine-local guidance lives at ~/.agents/local.md outside this
 # repository and is appended when present.
 #
-# Pulls the repository first when run from a git clone. Skills removed from the
-# repository are not removed from the targets.
+# Pulls the repository first when run from a git clone. Retires only unchanged
+# copies recorded by an earlier install in that skill directory.
 
 $ErrorActionPreference = 'Stop'
 $repo = $PSScriptRoot
@@ -20,21 +20,44 @@ if ((Test-Path (Join-Path $repo '.git')) -and (Get-Command git -ErrorAction Sile
 }
 
 function Get-TreeFingerprint($dir) {
-    if (-not (Test-Path $dir)) { return '' }
-    $root = (Resolve-Path $dir).Path
-    (Get-ChildItem $root -Recurse -File | Where-Object Name -ne '.DS_Store' | Sort-Object FullName | ForEach-Object {
-        $_.FullName.Substring($root.Length) + ':' + (Get-FileHash $_.FullName -Algorithm SHA256).Hash
+    if (-not (Test-Path -LiteralPath $dir)) { return '' }
+    $root = (Resolve-Path -LiteralPath $dir).Path
+    (Get-ChildItem -LiteralPath $root -Force -Recurse | Sort-Object FullName | ForEach-Object {
+        $relative = $_.FullName.Substring($root.Length)
+        if ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+            throw "Unexpected link in skill: $($_.FullName)"
+        } elseif ($_.PSIsContainer) {
+            $relative + '/'
+        } else {
+            $relative + ':' + (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash
+        }
     }) -join "`n"
 }
 
-function Sync-Dir($source, $target) {
-    if ((Get-TreeFingerprint $source) -eq (Get-TreeFingerprint $target)) {
-        Write-Host "  unchanged  $target"
-        return
+function Sync-Dir($source, $target, $fingerprint, $saved) {
+    if (Test-Path -LiteralPath $target) {
+        if ((Get-Item -LiteralPath $target -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) {
+            throw "Refusing to replace linked skill: $target"
+        }
+        $actual = Get-TreeFingerprint $target
+        if ($actual -ceq $fingerprint) {
+            Write-Host "  unchanged  $target"
+            return
+        }
+        if ($saved -and $actual -ceq $saved.Value) {
+            Remove-Item -LiteralPath $target -Recurse -Force
+        } else {
+            # Includes copies from before we tracked ownership. Keep them outside skill discovery.
+            $backups = Join-Path (Split-Path (Split-Path $target)) 'agent-skills-backups'
+            New-Item -ItemType Directory -Path $backups -Force | Out-Null
+            $backup = Join-Path $backups "$(Split-Path $target -Leaf)-$([guid]::NewGuid())"
+            Move-Item -LiteralPath $target -Destination $backup
+            Write-Warning "Saved previous copy of $target in $backup"
+        }
+    } else {
+        New-Item -ItemType Directory -Path (Split-Path $target) -Force | Out-Null
     }
-    if (Test-Path $target) { Remove-Item $target -Recurse -Force }
-    New-Item -ItemType Directory -Path (Split-Path $target) -Force | Out-Null
-    Copy-Item $source $target -Recurse
+    Copy-Item -LiteralPath $source -Destination $target -Recurse -Force
     Write-Host "  updated    $target"
 }
 
@@ -51,10 +74,37 @@ function Sync-Text($text, $target) {
 # Codex and Copilot read ~/.agents/skills; Claude Code reads ~/.claude/skills;
 # Antigravity reads ~/.gemini/config/skills.
 Write-Host 'Skills'
-foreach ($skill in Get-ChildItem (Join-Path $repo 'skills') -Directory) {
-    foreach ($root in '.agents\skills', '.claude\skills', '.gemini\config\skills') {
-        Sync-Dir $skill.FullName (Join-Path $HOME (Join-Path $root $skill.Name))
+$skills = @(Get-ChildItem -LiteralPath (Join-Path $repo 'skills') -Directory)
+if (!$skills.Count) { throw 'No source skills found.' }
+$current = [ordered]@{}
+foreach ($skill in $skills) {
+    $current[$skill.Name] = Get-TreeFingerprint $skill.FullName
+}
+foreach ($relative in '.agents\skills', '.claude\skills', '.gemini\config\skills') {
+    $root = Join-Path $HOME $relative
+    $manifest = Join-Path $root '.agent-skills.json'
+    $previous = [pscustomobject]@{}
+    if (Test-Path -LiteralPath $manifest) {
+        $previous = [IO.File]::ReadAllText($manifest) | ConvertFrom-Json
     }
+    foreach ($skill in $skills) {
+        $saved = $previous.PSObject.Properties[$skill.Name]
+        Sync-Dir $skill.FullName (Join-Path $root $skill.Name) $current[$skill.Name] $saved
+    }
+    # Enumerate actual children. Never construct a deletion path from the manifest.
+    foreach ($dir in Get-ChildItem -LiteralPath $root -Directory) {
+        if ($current.Contains($dir.Name)) { continue }
+        $saved = $previous.PSObject.Properties[$dir.Name]
+        if (!$saved) { continue }
+        if (($dir.Attributes -band [IO.FileAttributes]::ReparsePoint) -or
+            $saved.Value -cne (Get-TreeFingerprint $dir.FullName)) {
+            Write-Warning "Keeping locally changed retired skill: $($dir.FullName)"
+            continue
+        }
+        Remove-Item -LiteralPath $dir.FullName -Recurse -Force
+        Write-Host "  removed  $($dir.FullName)"
+    }
+    Sync-Text (ConvertTo-Json -InputObject $current) $manifest
 }
 
 # One guidance file, copied to each harness's user-level instructions.

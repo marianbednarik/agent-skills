@@ -9,7 +9,7 @@ Record in the repository what a future contributor or agent needs to make good d
 
 Record durable intent: settled decisions and their reasons, rejected alternatives that someone would plausibly re-propose, constraints, domain rules, and couplings (things that must change together).
 
-Leave out anything that goes stale: progress, status ("not built yet"), dates, counts, versions, notes about one task, and values already visible in code. Write direction as direction ("exports keep integer cents"), not status.
+Leave out progress, task notes, and values already visible in code. Keep dates, counts, and versions only when they define a constraint, such as the oldest platform you must support. Write the decision ("exports keep integer cents") and skip the status ("not built yet").
 
 ## Match the strength
 
@@ -26,7 +26,7 @@ Keep each rule in one authoritative home and link to it elsewhere. When a decisi
 - `ENGINEERING.md`: technical choices, boundaries, constraints, and why
 - `DESIGN.md`: visual and interaction direction
 - `LANGUAGE.md`: domain terms (only when the domain needs a glossary)
-- `BACKLOG.md`: open tasks and progress (only when the project has no remote issue tracker; drop completed items once done)
+- `BACKLOG.md`: open tasks and progress when the tracking guidance calls for a local backlog
 
 ## Writing and updating
 

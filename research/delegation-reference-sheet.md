@@ -33,3 +33,22 @@ Source: Anthropic, "Which Claude model should you build with?" (claude.dev blog,
 - `check-work`: unchanged. Gated to large or risky changes; independent fresh-context review is the best-supported use.
 - `codebase-audit`: unchanged. Splitting a broad sweep by area matches independent research paths.
 - `shaping`: delegate fact-finding only when sizeable or splitting into independent questions.
+
+## Portable delegation (2026-12-14)
+
+The November cleanup removed the routing table. Leaving every choice to the harness also left seven fresh-context Codex subagents in the December review running the parent's Astra High settings, including a simple classification task. A follow-up check requested low effort and fresh context without setting a model. The recorded child ran Astra Low. Fresh context and lower cost are separate choices.
+
+Use lighter settings for work the parent can readily verify. For independent reviews, select providers for diversity, then apply Marián's preferred family within each provider. A model catalog can establish availability but may omit the distinctions behind his preferences. Keep the names in [personal guidance](../context/AGENTS.md#delegation) so changing one doesn't require revising skills. A per-task request takes priority. A standing preference allows a disclosed fallback.
+
+### What the harnesses expose
+
+The Codex observation above came from local session metadata. The other entries below describe published interfaces, not live dispatch tests.
+
+- [Codex](https://developers.openai.com/codex/subagents/). With no model or effort override, a subagent inherits both. Selecting a model alone can switch to its default effort. In the native tool checked here, a fresh start does not require a model argument.
+- [Claude Code](https://code.claude.com/docs/en/sub-agents). Ordinary subagents start fresh. Forks carry the conversation. Explore normally uses the parent's model. Non-forks support model and effort overrides. With no override, session effort follows a same-model child but does not automatically transfer to another model. Explore and Plan omit CLAUDE.md at startup.
+- [Antigravity](https://antigravity.google/docs/subagents/?app=cli). Agents start without parent conversation history. Custom subagents default to inheriting the model and can select a tier. The [CLI effort setting](https://antigravity.google/docs/cli/commands/effort/) applies to the session. These docs don't establish a per-child effort override or guarantee that a tier selects a particular family.
+- [Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference). Built-ins have role-specific model defaults. Custom agents can override model and effort, otherwise they inherit them. Auto mode can force the resolved session model. Some built-ins and custom subagents omit repository instructions by default, so include relevant constraints in the brief.
+- [Copilot in VS Code](https://code.visualstudio.com/docs/agents/run/subagents). The selected harness controls dispatch. [Custom agents](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference) support model preferences and initial effort where supported. The Local harness gives an explicit call priority over agent preferences and the caller's model, subject to cost limits.
+- [T3 Code](https://github.com/pingdotgg/t3code/blob/main/docs/user/subagents.md). Provider-native calls use the underlying harness. T3 delegation can select a separate provider and model with provider-specific options. In this session the latter accepts a self-contained task without parent history. Its available models and options need not match a native agent's choices.
+
+A separate context alone cannot establish that the requested model or effort ran. Check the actual dispatch where visible. The [behavior checks](skill-checks.md) cover both limited availability and explicit requests.
