@@ -60,6 +60,37 @@ class InstallerTests(unittest.TestCase):
         self.install("sh", "install.sh")
         self.assertEqual(claude.read_text(), notes)
 
+    @unittest.skipIf(os.name == "nt", "Unix installer")
+    def test_move_with_personal_claude_guidance(self):
+        self.check_retired_links_after_move()
+
+    @unittest.skipIf(os.name == "nt", "Unix installer")
+    def test_move_with_personal_claude_and_generated_guidance(self):
+        local = self.home / ".agents/local.md"
+        local.parent.mkdir()
+        local.write_text("test constraint")
+        self.check_retired_links_after_move()
+
+    def check_retired_links_after_move(self):
+        claude = self.home / ".claude/CLAUDE.md"
+        claude.parent.mkdir()
+        claude.write_text("Personal instructions")
+        self.install("sh", "install.sh")
+        roots = [self.home / folder for folder in ROOTS]
+        for root in roots:
+            (root / "unrelated").symlink_to(self.home / "other/skills/unrelated")
+            (root / "alias").symlink_to(self.repo / "skills/retro")
+
+        self.repo = self.repo.rename(self.repo.with_name("moved checkout"))
+        shutil.rmtree(self.repo / "skills/retro")
+        self.install("sh", "install.sh")
+        self.assertEqual(claude.read_text(), "Personal instructions")
+        for root in roots:
+            self.assertFalse((root / "retro").is_symlink())
+            self.assertEqual((root / "council").resolve(), self.repo / "skills/council")
+            self.assertTrue((root / "unrelated").is_symlink())
+            self.assertTrue((root / "alias").is_symlink())
+
     @unittest.skipUnless(POWERSHELL, "PowerShell unavailable")
     def test_retire_managed_copies(self):
         command = (POWERSHELL, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command",
