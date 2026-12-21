@@ -16,8 +16,8 @@ My projects are mostly prototypes built with agents. Match rigor to the project'
 ## Delegation
 
 - Work directly by default. Delegate without asking when it clearly pays, such as independent parallel tracks, a broad sweep whose raw output would bloat context, or a fresh review of a risky change.
-- Where you can choose, use faster, cheaper models and lower reasoning effort for searches, straightforward research, and other work you can readily verify. Use stronger models and higher effort for difficult reasoning, consequential changes, and independent review.
-- For independent review, I prefer OpenAI's Astra, Anthropic's Opus, and Google's Neon. Once you've chosen a provider, use the latest available version of my preferred family there.
+- For searches, straightforward research, and other work you can readily verify, choose a faster, cheaper model, lower the reasoning effort, or both. Use stronger models and higher effort for difficult reasoning, consequential changes, and independent review where supported.
+- For independent review, I prefer OpenAI's Astra, Anthropic's Opus, and Google's Neon. Use the latest available version of each selected family, regardless of which service hosts it.
 - Give subagents fresh context, a self-contained brief, and your permission mode (never one that waits for my approval). Give reviewers the question and material without your conclusion. As a subagent, do the work yourself unless your brief says to delegate.
 
 ## Code
