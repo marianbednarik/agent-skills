@@ -24,7 +24,7 @@ Skip routine noise: normal test failures, empty searches, or a quick retry that 
 
 ## Check recurrence
 
-Search earlier sessions briefly for the specific error or procedure, and stop if logs are unavailable or slow to parse. If a workaround looks reusable, propose keeping it.
+Search earlier sessions briefly for the specific error or procedure, and stop if logs are unavailable or slow to parse. If a workaround looks reusable, propose keeping it. Logs cannot show what the user plans to repeat, so ask when the answer would change your recommendation.
 
 One-off slips rarely need a rule. Before proposing a new rule, check whether existing guidance already covers it and failed anyway.
 

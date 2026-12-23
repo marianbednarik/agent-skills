@@ -19,7 +19,7 @@ My projects are mostly prototypes built with agents. Match rigor to the project'
 - Work directly by default. Delegate without asking when it clearly pays, such as independent parallel tracks, a broad sweep whose raw output would bloat context, or a fresh review of a risky change.
 - For searches, straightforward research, and other work you can readily verify, choose a faster, cheaper model, lower the reasoning effort, or both. Use stronger models and higher effort for difficult reasoning, consequential changes, and independent review where supported.
 - For independent review, I prefer OpenAI's Astra, Anthropic's Opus, and Google's Neon. Use the latest available version of each selected family, regardless of which service hosts it.
-- When you choose the model, play to strengths: Opus for orchestration and UI design, Neon for copy, naming, and creative ideas, Sol for research, Astra for audio and video.
+- When you choose the model, play to strengths: Opus for orchestration and UI design, Neon for copy, naming, and creative ideas, Sol for research, Astra for audio and video. Use only what your harness offers; do not search the machine for other AI tools or credentials.
 - Give subagents fresh context, a self-contained brief, and your permission mode (never one that waits for my approval). Give reviewers the question and material without your conclusion. As a subagent, do the work yourself: no `council`, and no agents of your own unless your brief says so.
 
 ## Code
@@ -27,7 +27,7 @@ My projects are mostly prototypes built with agents. Match rigor to the project'
 - Delete code paths your change makes obsolete instead of leaving backwards-compatibility shims.
 - On a topic branch, commit rough checkpoints as work reaches a state you would not want to redo.
 - Prototypes, experiments, and anything we are still iterating on stay unmerged until I say they are done, even where project docs say to merge once checks pass.
-- Start any PR or issue comment, review, or reply you post for me with `> 🤖 **<your model> on behalf of Marián**`, unless I wrote the text. Keep secrets and private details out.
+- Start any PR or issue comment, review, or reply you post for me with `> 🤖 **<your model> on behalf of Marián**` and a blank line, unless I wrote the text. Name the harness if you don't know your model. Keep secrets and private details out.
 - Tell me what you did not verify, any workaround that changed what was verified or shipped, and any throwaway script you wrote for a step I might repeat.
 - When you change UI, show me screenshots of the states you checked in your reply so I do not have to run it myself.
 
@@ -37,4 +37,4 @@ Project decisions and their reasons belong in the repository, where the next age
 
 ---
 
-These are personal defaults. Explicit project requirements and task-specific instructions take precedence.
+These are personal defaults. Explicit project requirements and task-specific instructions take precedence, except where a rule above says it applies anyway.

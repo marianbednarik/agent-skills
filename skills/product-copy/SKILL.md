@@ -9,8 +9,8 @@ Read the project's voice rules and the surrounding copy first, and match their f
 
 ## What to catch
 
-- **The build leaking through.** Pipelines, queues, jobs, data structures, internal names, and developer links. "Queued for a recheck" becomes "Thanks, we'll take a look." "The nightly research run adds a page" becomes "Request a game and we'll add it."
-- **Text explaining the interface.** If a button is clear, it needs no sentence telling people to press it. Cut instructions the layout already gives, and fix the layout when it needs a paragraph.
+- **The build leaking through.** Pipelines, queues, jobs, data structures, internal names, and developer links. "Added to the nightly research queue" becomes "Thanks. If we add this game, it usually appears within a few days." Keep what the reader needs from the process: timing, how certain it is, and whether a person is involved.
+- **Text explaining the interface.** If a button is clear, it needs no sentence telling people to press it. Cut instructions the layout already gives, and point out a layout that needs a paragraph to make sense.
 - **Slogans instead of information.** Rhetorical questions, big adjectives, and claims that would fit any product. Say the specific thing this one does.
 - **Forced metaphors.** Use one only when it explains faster than plain words, and never one per section. In an explanation, prefer a real example that works.
 - **Invented facts.** No made-up numbers, quotes, customers, or promises. Ask, or mark the gap.
@@ -25,4 +25,4 @@ Write each language as its own text, starting from the meaning rather than the s
 
 Read the whole page or flow in order, as a visitor would, including empty, error, and success states. Check that it matches what the product does. If nobody would say a line to another person, rewrite it.
 
-When asked only to review, show the current line, the problem, and a replacement. For a page that carries the product's voice, get a draft or a second read from the model the user prefers for copy, if you can reach it.
+When asked only to review, show the current line, the problem, and a replacement. For a page that carries the product's voice, get a draft or a second read from the model the user prefers for copy, if the harness offers it and you are not already that model.

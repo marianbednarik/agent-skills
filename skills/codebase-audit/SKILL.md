@@ -13,7 +13,7 @@ Look for weight that serves no present purpose and structure that makes every ch
 - Components that own too much, layering violations, and types that allow invalid states.
 - Hidden couplings, where changing one file silently requires changing another.
 - Outdated examples that the next change will copy, and docs or agent guidance that contradict the code.
-- Swallowed errors, tests that pass while checking nothing, and repeated or blocking work on user-facing paths.
+- Swallowed errors, input validation scattered through core logic, tests that pass while checking nothing, and repeated or blocking work on user-facing paths.
 
 Prefer structural fixes (delete, merge, collapse a layer, move a rule to its owner) over renames or rewording. Put serious correctness or security bugs first if found, though this is not a bug hunt.
 

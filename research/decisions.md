@@ -14,7 +14,7 @@ The full research sheets, sources, and test records that led here are in Git his
 
 - One skill set serves every harness and model. Separate sets per vendor were retired because they drifted apart.
 - Skills steer; they do not prescribe a workflow. Current models follow rigid procedures too literally.
-- A skill has to change behavior. `diagnose` and `plan-work` were removed after matched runs came out the same with and without them. `writing-for-agents` was removed because the real failure was what agents chose to record, which `project-context` covers.
+- A skill has to change behavior. `diagnose` and `plan-work` were removed after small matched runs came out similar with and without them. `writing-for-agents` was removed because the real failure was what agents chose to record, which `project-context` covers.
 - No meta-skill that picks other skills. The choice is clear from the request, and another layer needs its own upkeep.
 
 ## Descriptions
@@ -29,7 +29,8 @@ The full research sheets, sources, and test records that led here are in Git his
 - Direct work is the default. "Delegate side work by default" was tried and dropped: agents delegated too often, and each handoff loses context and costs time.
 - Preferred models are named by family, without versions, and only here. Skills say "the user's preferred families" so they stay usable by anyone.
 - No anti-flattery line in `context/AGENTS.md`: a comparison found no flattery to fix. `context/chat.md` has one, along with humor and swearing, because chat output does not reach colleagues.
-- No standing "look for a much cheaper route" or "exercise abstract thinking" line. The first showed no gain. The second made answers more surprising but longer and less practical, so it works better typed when wanted.
+- No standing "look for a much cheaper route" line. It was added and removed the same day without a test, because it overlapped other guidance. Bring it back if agents build heavy solutions without mentioning an obvious cheaper one.
+- Agents use only the models their harness offers. In test runs both Opus and Astra searched the machine for other AI tools, during a council and once while writing copy, and one checked another tool's credentials file.
 - Comment attribution is a global line, not a skill. It has to apply to every comment, comments went out without it when the skill did not load, and the line costs about what the skill's description did.
 
 ## shaping
@@ -40,13 +41,16 @@ The full research sheets, sources, and test records that led here are in Git his
 - Agents tended to answer their own questions, let a recommended answer harden into a decision, and give in when asked "why?". The text covers each.
 - Nothing is written down while the user thinks aloud, because early notes in tickets and glossaries had to be reversed.
 - One agreement on the final understanding, but no confirmation round after every reading. Repeated confirmations were noise.
+- Agreeing on the understanding does not start the work unless the work was already requested. Both reviewers of the December 2026 rewrite read an earlier wording as permission to code.
+- It serves personal decisions as much as tickets, so the wording avoids assuming code.
+- A "look for a much cheaper route" sentence showed no gain here. Adding "exercise abstract thinking" to a request made answers more surprising but longer and less practical, so it works better typed when wanted.
 
 ## council
 
 - It covers ideas, decisions, and reviews, because it was used for all three and briefs kept needing "not a rating" added by hand.
 - A review leaves files and the PR alone even when the agent wrote the change. The user may want an opinion before deciding whether to keep it.
 - Prefer other model families: a second provider can host the same model, which adds no independence.
-- Models come only from what the harness offers. Without that line, both Opus and Astra searched the machine for other command-line tools, and one checked another tool's credentials file.
+- A reviewer is stuck only after a long stretch without activity. Judging it by when the others finish would stop healthy ones: in one run the second reviewer took more than twice as long as the first.
 - Reviewers are told not to load the skill. They used to read the organizer's instructions as their own.
 - Round limits exist because reviewers keep finding edge cases and authors keep fixing them. Four rounds are allowed where a mistake reaches authorization, stored data, or concurrency. Severity is judged by the author, not the label.
 - No numerical scores. They had no shared meaning and never decided anything.
@@ -55,7 +59,8 @@ The full research sheets, sources, and test records that led here are in Git his
 
 - It exists to grant authority for one task, and to say what that does not include.
 - One independent reviewer is the default, and several for costly or large changes. A full council on every change was slow for small fixes, and no review would remove the only safeguard on an unattended merge.
-- Turning off auto-merge comes first. A pending check can turn green while the agent is still gathering proof, so checking at the end is too late.
+- With one model family available, a fresh reviewer from it is enough for ordinary changes, so such machines are not blocked. Risky changes wait for the user.
+- Checking for an existing PR and turning off auto-merge come first. A pending check can turn green while the agent is still gathering proof, so checking at the end is too late.
 - Proof is matched to the change because a refactor has no failure to reproduce.
 - It asks through the harness's question tool. A question in plain text looks like a finished thread.
 
@@ -76,8 +81,8 @@ The full research sheets, sources, and test records that led here are in Git his
 ## project-context
 
 - The file names (`PROJECT.md`, `ENGINEERING.md`, and so on) are a deliberate default so every project has the same shape. Templates were dropped because they encouraged bloated docs in new projects.
-- No `docs/adr/`. Reasons live with the decision, in the document that owns the topic, and are rewritten in place. Chains of amendments were hard to follow.
-- Status, dates, and ticket numbers are the most common bloat, so the skill names them.
+- No `docs/adr/` in new projects; projects that already keep decision records continue. Reasons live with the decision, in the document that owns the topic, and are rewritten in place. Chains of amendments were hard to follow.
+- Status, dates, and ticket numbers kept leaking into lasting docs, so the skill names them.
 
 ## product-copy
 
@@ -86,4 +91,4 @@ The full research sheets, sources, and test records that led here are in Git his
 
 ## frontend-design
 
-- Vendored unchanged from Anthropic so other harnesses can use it. One Astra run was better liked without it. That is not enough to drop it, since Opus falls back on default styles.
+- Vendored unchanged from Anthropic so other harnesses can use it. In December 2026 one Astra design was better liked without it. One case is not enough to drop it, since Opus falls back on default styles.

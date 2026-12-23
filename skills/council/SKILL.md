@@ -13,10 +13,10 @@ Report in chat. Leave files, commits, and the PR untouched, even if you wrote th
 
 ## Pick models
 
-Honor an explicit choice, including a single named model. If one is unavailable, report it and leave that slot unfilled. Otherwise choose from what the harness itself can run. Do not search the machine for other command-line tools or credentials to reach more models.
+Honor an explicit choice, including a single named model. If one is unavailable, report it and leave that slot unfilled. Otherwise choose from what the harness itself can run.
 
 - Prefer two different families other than your own, starting with the user's preferred ones, even if one service hosts them all. If only one other family is available, use it alone.
-- If only your own family is available, use one fresh model, not two. If none is, do it yourself and disclose that it was not independent.
+- If only your own family is available, use one fresh model, not two, and say it shares your family. If none is, do it yourself and say it was not independent.
 - When several providers offer the same models, spread usage across separate allowances.
 
 Run them in parallel with fresh context. Use high reasoning effort for decisions and reviews where supported. Disclose substitutions and any model you couldn't verify ran.
@@ -27,11 +27,11 @@ Give each model the request, relevant guidance, and the material. Leave out your
 
 - **Ideas:** give the goal and real constraints. Ask for distinct directions, including unusual ones, and no ratings.
 - **Decision:** ask for a recommendation, the strongest alternative, and what would change its mind.
-- **Review:** include the diff and its base, checks already run, and screenshots for UI changes. When delivering, fix known issues and run checks first.
+- **Review:** include the diff and its base, checks already run, and screenshots for UI changes. When revising or delivering, fix known issues and run checks first.
 
 ## While they run
 
-Tell the user which models are running and on what. If one stays silent well after the others are back, share what you have and check it once. Then stop it and report the empty slot.
+Tell the user which models are running and on what. Models differ a lot in speed, so one finishing first does not make another late. Treat one as stuck only when the harness reports an error or shows no activity for about 15 minutes, even if it is the only one. Then stop it, share what you have, and report the empty slot.
 
 Wait until reviewers finish reading a shared checkout before editing, or give them isolated checkouts of a committed checkpoint.
 
@@ -43,6 +43,6 @@ Wait until reviewers finish reading a shared checkout before editing, or give th
 
 ## Recheck fixes
 
-When revising or delivering, fix confirmed issues within scope and prefer changes that delete or narrow code. Run another round only for changed behavior or an unresolved substantive finding, and say how earlier findings were handled.
+When revising or delivering, fix confirmed issues within scope and prefer changes that delete or narrow code. Run another round only for changed behavior or an unresolved substantive finding, say how earlier findings were handled, and ask for a check of those points instead of a fresh review.
 
 Stop after two rounds, or four for authorization, stored data, or concurrency. Then report what remains open, including any behavior changed since the last independent review.
