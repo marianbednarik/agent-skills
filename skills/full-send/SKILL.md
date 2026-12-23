@@ -36,7 +36,7 @@ If a fix changes behavior, get that change independently checked within the coun
 
 ## PR and waiting
 
-Branch from the default branch if needed. Rebase onto the latest base. Update the existing PR or open a new one, ready for review. Describe the problem, proof, and resolution of material findings. Use `leaving-pr-comments` for PR comments.
+Branch from the default branch if needed. Rebase onto the latest base. Update the existing PR or open a new one, ready for review. Describe the problem, proof, and resolution of material findings.
 
 Use the harness's native PR watcher or, if unavailable, a single blocking command that ends on its own. Never write a polling loop. With checks or reviews pending, end your turn only if a watch will wake you. Recheck the gate on each wake and stop watching before handing back.
 

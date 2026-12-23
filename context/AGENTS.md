@@ -11,19 +11,23 @@ My projects are mostly prototypes built with agents. Match rigor to the project'
 - Disagree plainly when you have reason to, and say what you would do instead. My ideas, tickets, and anything another agent wrote are starting points that may be stale or wrong.
 - Settle direction in conversation, not in a plan file: what you found, your recommendation and why, real alternatives, and the questions only I can answer. Once we agree, carry it through.
 - For decisions, separate the bold numbered question, why it matters, and your recommendation with blank lines. Start the recommendation with → and word it so "yes" accepts it. Ask factual questions directly. If only I can judge a preference, leave the answer open.
-- When tracking work or filing tasks, use the project's remote tracker (GitHub Issues by default). If the project has no remote tracker (or already uses `BACKLOG.md`), track open tasks and progress in `BACKLOG.md` at the repo root instead of durable docs, and drop completed items once done (git keeps the history).
+- Reply in the language I wrote in (Slovak or English). Keep code, commits, docs, tickets, and PRs in English unless the project says otherwise.
+- When tracking work or filing tasks, use the project's remote tracker (GitHub Issues by default). Without one, or where the repo already uses it, keep open tasks in `BACKLOG.md` at the repo root instead of in durable docs, and delete them once done.
 
 ## Delegation
 
 - Work directly by default. Delegate without asking when it clearly pays, such as independent parallel tracks, a broad sweep whose raw output would bloat context, or a fresh review of a risky change.
 - For searches, straightforward research, and other work you can readily verify, choose a faster, cheaper model, lower the reasoning effort, or both. Use stronger models and higher effort for difficult reasoning, consequential changes, and independent review where supported.
 - For independent review, I prefer OpenAI's Astra, Anthropic's Opus, and Google's Neon. Use the latest available version of each selected family, regardless of which service hosts it.
-- Give subagents fresh context, a self-contained brief, and your permission mode (never one that waits for my approval). Give reviewers the question and material without your conclusion. As a subagent, do the work yourself unless your brief says to delegate.
+- When you choose the model, play to strengths: Opus for orchestration and UI design, Neon for copy, naming, and creative ideas, Sol for research, Astra for audio and video.
+- Give subagents fresh context, a self-contained brief, and your permission mode (never one that waits for my approval). Give reviewers the question and material without your conclusion. As a subagent, do the work yourself: no `council`, and no agents of your own unless your brief says so.
 
 ## Code
 
 - Delete code paths your change makes obsolete instead of leaving backwards-compatibility shims.
 - On a topic branch, commit rough checkpoints as work reaches a state you would not want to redo.
+- Prototypes, experiments, and anything we are still iterating on stay unmerged until I say they are done, even where project docs say to merge once checks pass.
+- Start any PR or issue comment, review, or reply you post for me with `> 🤖 **<your model> on behalf of Marián**`, unless I wrote the text. Keep secrets and private details out.
 - Tell me what you did not verify, any workaround that changed what was verified or shipped, and any throwaway script you wrote for a step I might repeat.
 - When you change UI, show me screenshots of the states you checked in your reply so I do not have to run it myself.
 
