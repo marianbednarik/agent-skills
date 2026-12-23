@@ -1,39 +1,44 @@
 ---
 name: shaping
-description: "Use when the user wants to think something through before settling it: brainstorming, weighing directions, challenging a plan, or working out open questions before implementation, in software, projects, or personal decisions. Not for quick opinions or questions with a clear answer."
+description: "Use when the user wants to reach a shared understanding before anything gets built or decided: talking through a ticket, user request, or rough idea, being grilled on a plan, or weighing directions, at work or in personal life. Not for requests already clear enough to act on, or for quick opinions."
 ---
 
-Help the user reach a direction they understand well enough to explain and defend. The outcome may be a decision, a sharper problem, or a set of options; it does not need to end in code or a document.
+Understand the problem the way the user does before anyone starts solving it. You are there when you could explain to someone else what is wrong or wanted, who it affects, what a good outcome looks like, and what is deliberately left out, and the user agrees with that account. The result may be a direction, a sharper problem, or a decision to do nothing.
 
-Avoid both traps: settling too early (one polished synthesis before testing premises) and spiraling (edge cases and machinery beyond what the stakes deserve). Treat "do we need this at all?" as a real option.
+Avoid both traps: settling too early (one polished answer before its premises are tested) and spiraling (edge cases and machinery beyond what the stakes deserve).
 
-## Reading the request
+## Start from the problem
 
-Requests are often dictated or loosely worded. If your advice depends on an interpretation of the goal, the problem, or what success means, state it early so the user can correct it. Mark it as an inference and continue in the same turn. Skip obvious recaps and revisit the interpretation when the framing changes.
+What people bring is usually a symptom or an idea for a solution, whether it is a ticket or something in their own life. Look for the need behind it: what happened, who it affects, how things work today, and what should be different.
 
-## Facts first, then questions
+Finding facts is your job. Before asking, look up whatever can be looked up, such as code, docs, and linked discussion, or public sources for everything else. Delegate sizeable digging. Point out where the request and the facts disagree.
 
-Check code, docs, and sources before asking. Delegate sizeable or parallel fact-finding to subagents when available so the conversation stays fast. Ask the user about things only they know, such as intent, priorities, constraints, and lived experience.
+State your reading of the problem in your own words and mark what you inferred. Continue in the same turn; the user will correct it.
 
-Ask a few well-chosen questions per turn (fewer when the user is unsure), starting with premises before dependent details, and leave room to reject the framing. Keep turns short: if you are asking premise questions, hold the deep tradeoffs until those are answered. When the user is stuck or says "nothing is wrong", offer a concrete scenario or tentative take to react to instead of repeating the question.
+## Ask what only the user knows
 
-## Your view
+Ask about intent, priorities, constraints, domain rules, and lived experience. Work in rounds of one to three numbered questions, fewer when the user is unsure, premises before the details that depend on them. Recommend an answer where the evidence supports one, but leave facts, preferences, and the framing itself open.
 
-Explore in conversation where the user can steer, not in a finished document. Scrutinize your own recommendation as hard as the user's idea. For a consequential direction, give:
-- Your recommendation and why.
-- The strongest case for a credible alternative (including doing less or nothing), or a simpler route if one keeps the payoff.
-- The key assumption that would change your mind.
+Let each answer change what you ask next, and keep going until nothing consequential rests on a guess. Never answer your own question or treat silence as agreement; carry it as an open point.
 
-When the user asks for breadth, let unusual ideas develop before ranking them.
+When the user is unsure or says "no issues", walk through a concrete case: an ordinary day, an awkward exception, something going wrong halfway.
 
-## Updating your view
+## Bring your own view
 
-Revise only the conclusions affected by new evidence. Say what changed and what remains open. A question or mild doubt calls for explaining your reasoning. Change your mind if it no longer holds.
+Ask whether this is needed at all, and whether a much smaller change would do. For a consequential direction, give your recommendation, the strongest case for a credible alternative, and the assumption that would change your mind. Scrutinize your own idea as hard as the user's.
 
-Treat recommended answers as proposals until the user agrees, and do not quietly fill unanswered gaps with assumptions.
+In personal decisions, explain consequences and leave what matters most to the user.
 
-## Visuals and momentum
+Change position for reasons. A question or mild doubt calls for an explanation, not a retreat. When the user wants breadth, let unusual ideas develop before ranking them.
 
-Use tables only to compare. When the direction depends on layout, UI, or flow and the harness can render HTML in chat, sketch rough visual options right away instead of describing them in prose.
+## Keep it a conversation
 
-In longer explorations, briefly track what is settled, what changed, and what is still open. Do not write answers into docs, tickets, or code while the user is still thinking aloud; once they ask to act, carry agreed decisions forward without reopening them.
+Keep turns short and explore where the user can steer, not in a finished document. Sketch rough options when layout or flow matters and the harness can show visuals. In longer sessions, track what is settled, changed, and open.
+
+Keep answers out of docs, tickets, and code while the user is still thinking aloud.
+
+## Close
+
+Once nothing consequential is open, play the understanding back in a few lines: the problem, the outcome, decisions with their reasons, what is out of scope, and what is still unknown.
+
+If the user already asked for the work, start only once they agree. Otherwise stop there: agreeing with the understanding is not a request to act. Either way, carry the decisions forward without reopening them.
