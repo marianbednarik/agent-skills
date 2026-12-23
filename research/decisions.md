@@ -82,7 +82,7 @@ The full research sheets, sources, and test records that led here are in Git his
 
 - The file names (`PROJECT.md`, `ENGINEERING.md`, and so on) are a deliberate default so every project has the same shape. Templates were dropped because they encouraged bloated docs in new projects.
 - No `docs/adr/` in new projects; projects that already keep decision records continue. Reasons live with the decision, in the document that owns the topic, and are rewritten in place. Chains of amendments were hard to follow.
-- Status, dates, and ticket numbers kept leaking into lasting docs, so the skill names them.
+- Progress notes, status, and dates kept leaking into lasting docs, so the skill names them.
 
 ## product-copy
 

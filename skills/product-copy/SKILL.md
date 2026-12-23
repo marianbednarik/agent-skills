@@ -9,7 +9,7 @@ Read the project's voice rules and the surrounding copy first, and match their f
 
 ## What to catch
 
-- **The build leaking through.** Pipelines, queues, jobs, data structures, internal names, and developer links. "Added to the nightly research queue" becomes "Thanks. If we add this game, it usually appears within a few days." Keep what the reader needs from the process: timing, how certain it is, and whether a person is involved.
+- **The build leaking through.** Pipelines, queues, jobs, data structures, internal names, and developer links. "Added to the nightly research queue" becomes "Thanks for the suggestion. We can't promise we'll add it." Keep what the reader needs from the process, such as timing, certainty, and whether a person is involved, but only where you know it.
 - **Text explaining the interface.** If a button is clear, it needs no sentence telling people to press it. Cut instructions the layout already gives, and point out a layout that needs a paragraph to make sense.
 - **Slogans instead of information.** Rhetorical questions, big adjectives, and claims that would fit any product. Say the specific thing this one does.
 - **Forced metaphors.** Use one only when it explains faster than plain words, and never one per section. In an explanation, prefer a real example that works.
