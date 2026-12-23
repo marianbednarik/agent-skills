@@ -3,7 +3,7 @@ name: retro
 description: Use when the user asks for a retro, or asks what got in the way, what was harder than it should have been, or what to improve after a work session.
 ---
 
-Surface what made the work harder or slower than it needed to be, especially friction the user never saw, and propose fixes so it does not recur. Agents smooth over obstacles so well that hidden friction disappears from final reports.
+Surface what made the work harder or slower than it needed to be, especially friction the user never saw, and propose fixes so it does not recur.
 
 ## Read the record
 
@@ -24,7 +24,7 @@ Skip routine noise: normal test failures, empty searches, or a quick retry that 
 
 ## Check recurrence
 
-Search earlier sessions briefly for the specific error or procedure. Stop if logs are unavailable or slow to parse. If a workaround looks reusable, propose keeping it. Ask about future use only when the answer would change your recommendation.
+Search earlier sessions briefly for the specific error or procedure, and stop if logs are unavailable or slow to parse. If a workaround looks reusable, propose keeping it.
 
 One-off slips rarely need a rule. Before proposing a new rule, check whether existing guidance already covers it and failed anyway.
 
@@ -35,7 +35,7 @@ Prefer fixing the environment over adding prose: install the tool, fix the scrip
 Route each fix to the right level:
 - Project facts, scripts, or recurring workflows: repo docs, tooling, or a project skill.
 - Personal working preferences: global guidance.
-- Machine or harness quirks (aliases, installed tools, sandbox or VPS limits): machine-local config (`~/.agents/local.md` or harness settings).
+- Machine or harness quirks (aliases, installed tools, sandbox limits): machine-local guidance or harness settings, not shared files.
 - External limitations: separate observed failure from suspected cause, and offer a local workaround if one exists.
 
 ## Report and act
