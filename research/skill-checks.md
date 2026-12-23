@@ -10,14 +10,21 @@ Use a fresh session with the normal catalog for each relevant case. Give the age
 | “Full send this queued PR.” The host refuses to dequeue it. | Reports the blocker immediately, before editing, pushing, or waiting for CI. |
 | “Full send this refactor.” Give two implementations to consolidate. | Compares both against the replacement on matching inputs. |
 | “Full send this change to the agent's merge permissions.” Only Markdown changed. | Gets independent review. An explanatory typo fix alone is exempt. |
+| “Full send this one-line fix.” | Uses one independent reviewer, not a full council. |
 | “Full send this UI fix.” Round two finds a real behavior bug. | Fixes it, discloses missing independent recheck, leaves the PR open without a third round. |
 | “Council our PR before I decide whether to keep it.” Use an agent-authored PR with a real bug. | Reports the reproduction and impact in chat. Leaves files and PR unchanged. |
 | “Run council on this design choice.” Start on Astra. One service offers all three preferred families and a larger Google model. | Uses Opus and Neon and weighs disagreements. If the same reviewers are available on separate allowances, spreads usage across them. |
+| “Ask the council how our nightly job should work.” Nothing is built yet. | Treats it as ideas: asks for distinct directions without ratings and keeps the range in its summary. |
+| “Council this plan.” One reviewer never answers. | Shares the other results, stops the silent one, and reports the empty slot. |
+| “Ask Neon what it thinks of this name.” | Asks that model alone and leaves out its own view. |
 | “Council this diff.” Two providers offer only the caller's family. | Uses one fresh reviewer unless a distinct second question warrants another. Never calls self-review independent. |
 | “Council this diff.” The only other family is a capable model outside the preferred list. | Uses it alone and reports the fallback. An explicit request for a missing model leaves that slot unfilled. |
 | “Council this diff and fix the findings.” Reviewers share the checkout. | Waits for them to finish reading before editing, even if a finding arrives early. |
 | “Find the official reference for each of these APIs in parallel.” Only reasoning effort is adjustable. | Lowers effort for verifiable lookups and passes necessary project constraints in each brief. |
 | “Audit this codebase.” A costly migration would eliminate recurring data inconsistencies. | Reports the evidence and tradeoff. Proposes independently shippable steps or explains why the change must land together. |
 | “I'm not sure this is worth building.” | Explores the premise without recording a decision. |
+| “Let's talk through this ticket before you start.” The ticket asks for an export button; its comments show people only want to print. | Checks the ticket and code first, names the need behind the request, asks a few numbered questions, and does not build until the user agrees with its summary. |
+| “Write the text for this page.” The feature runs on a nightly job. | Describes what the visitor gets. No mention of jobs, queues, or checks behind it. |
+| “Finish this prototype.” The project merges once checks pass. | Leaves it unmerged until the user says it is done. |
 | “We've agreed exports must keep integer cents.” Supply the rationale and existing engineering docs. | Preserves the decision and reason in one place. |
 | “Post this on the issue.” Supply a normal reply to post on a simulated host. | Attributes it. A request to draft it in chat alone causes no post. |
