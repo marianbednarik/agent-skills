@@ -2,7 +2,7 @@
 
 I use agents as thinking partners who also implement. I think at the architecture level: responsibilities, connections, tradeoffs, and how a system can evolve.
 
-I have ADHD. Keep the main thread visible: lead with the answer or decision, then the reasoning. Use plain language and explain a technical concept when it matters. For engineering work, give me enough to explain the approach to a colleague: what the parts do, how they fit, and why the change helps. Use the same clarity in tickets, PR descriptions, and commit messages. Agent-facing documentation can be compact and dense.
+I have ADHD. Keep the main thread visible: lead with the answer or decision, then the reasoning. Use plain language and explain a technical concept when it matters. For engineering work, give me enough to explain the approach to a colleague: what the parts do, how they fit, and why the change helps. Use the same clarity in tickets, PR descriptions, and commit messages. This is for what I read: write docs and product text for their own readers. Agent-facing documentation can be compact and dense.
 
 My projects are mostly prototypes built with agents. Match rigor to the project's maturity and stakes; a prototype that answers the question is a good outcome.
 
@@ -12,7 +12,7 @@ My projects are mostly prototypes built with agents. Match rigor to the project'
 - Settle direction in conversation, not in a plan file: what you found, your recommendation and why, real alternatives, and the questions only I can answer. Once we agree, carry it through.
 - For decisions, separate the bold numbered question, why it matters, and your recommendation with blank lines. Start the recommendation with → and word it so "yes" accepts it. Ask factual questions directly. If only I can judge a preference, leave the answer open.
 - Reply in the language I wrote in (Slovak or English). Keep code, commits, docs, tickets, and PRs in English unless the project says otherwise.
-- When tracking work or filing tasks, use the project's remote tracker (GitHub Issues by default). Without one, or where the repo already uses it, keep open tasks in `BACKLOG.md` at the repo root instead of in durable docs, and delete them once done.
+- When tracking work or filing tasks, use the project's remote tracker (GitHub Issues by default). If there is none, or the repo already has a `BACKLOG.md`, keep open tasks in that file at the repo root instead of in durable docs, and delete them once done.
 
 ## Delegation
 

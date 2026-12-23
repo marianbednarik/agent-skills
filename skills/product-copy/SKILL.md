@@ -9,9 +9,9 @@ Read the project's voice rules and the surrounding copy first, and match their f
 
 ## What to catch
 
-- **The build leaking through.** Pipelines, queues, jobs, data structures, internal names, developer links, and how carefully something was checked. "Queued for a recheck" becomes "Thanks, we'll take a look." "The nightly research run adds a page" becomes "Request a game and we'll add it."
+- **The build leaking through.** Pipelines, queues, jobs, data structures, internal names, and developer links. "Queued for a recheck" becomes "Thanks, we'll take a look." "The nightly research run adds a page" becomes "Request a game and we'll add it."
 - **Text explaining the interface.** If a button is clear, it needs no sentence telling people to press it. Cut instructions the layout already gives, and fix the layout when it needs a paragraph.
-- **Slogans instead of information.** Rhetorical questions, "not just X, but Y", groups of three, big adjectives, and claims that would fit any product. Say the specific thing this one does.
+- **Slogans instead of information.** Rhetorical questions, big adjectives, and claims that would fit any product. Say the specific thing this one does.
 - **Forced metaphors.** Use one only when it explains faster than plain words, and never one per section. In an explanation, prefer a real example that works.
 - **Invented facts.** No made-up numbers, quotes, customers, or promises. Ask, or mark the gap.
 
