@@ -46,6 +46,7 @@ The full research sheets, sources, and test records that led here are in Git his
 - It covers ideas, decisions, and reviews, because it was used for all three and briefs kept needing "not a rating" added by hand.
 - A review leaves files and the PR alone even when the agent wrote the change. The user may want an opinion before deciding whether to keep it.
 - Prefer other model families: a second provider can host the same model, which adds no independence.
+- Models come only from what the harness offers. Without that line, both Opus and Astra searched the machine for other command-line tools, and one checked another tool's credentials file.
 - Reviewers are told not to load the skill. They used to read the organizer's instructions as their own.
 - Round limits exist because reviewers keep finding edge cases and authors keep fixing them. Four rounds are allowed where a mistake reaches authorization, stored data, or concurrency. Severity is judged by the author, not the label.
 - No numerical scores. They had no shared meaning and never decided anything.

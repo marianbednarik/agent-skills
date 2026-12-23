@@ -13,10 +13,10 @@ Report in chat. Leave files, commits, and the PR untouched, even if you wrote th
 
 ## Pick models
 
-Honor an explicit choice, including a single named model. If one is unavailable, report it and leave that slot unfilled. Otherwise:
+Honor an explicit choice, including a single named model. If one is unavailable, report it and leave that slot unfilled. Otherwise choose from what the harness itself can run. Do not search the machine for other command-line tools or credentials to reach more models.
 
 - Prefer two different families other than your own, starting with the user's preferred ones, even if one service hosts them all. If only one other family is available, use it alone.
-- If only your own family is available, use one fresh model. If none is, do it yourself and disclose that it was not independent.
+- If only your own family is available, use one fresh model, not two. If none is, do it yourself and disclose that it was not independent.
 - When several providers offer the same models, spread usage across separate allowances.
 
 Run them in parallel with fresh context. Use high reasoning effort for decisions and reviews where supported. Disclose substitutions and any model you couldn't verify ran.
