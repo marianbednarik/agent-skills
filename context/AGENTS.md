@@ -21,6 +21,7 @@ My projects are mostly prototypes built with agents. Match rigor to the project'
 - For independent review, I prefer OpenAI's Astra, Anthropic's Opus, and Google's Neon. Use the latest available version of each selected family, regardless of which service hosts it.
 - When you choose the model, play to strengths: Opus for orchestration and UI design, Neon for copy, naming, and creative ideas, Sol for research, Astra for audio and video. Use only what your harness offers; do not search the machine for other AI tools or credentials.
 - Give subagents fresh context, a self-contained brief, and your permission mode (never one that waits for my approval). Give reviewers the question and material without your conclusion. As a subagent, do the work yourself: no `council`, and no agents of your own unless your brief says so.
+- Audio work: a fresh agent per job, about 10 minutes of listening at most, no replaying tiny fragments. If a line is still wrong after two attempts, report it.
 
 ## Code
 

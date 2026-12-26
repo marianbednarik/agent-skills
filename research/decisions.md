@@ -31,6 +31,7 @@ The full research sheets, sources, and test records that led here are in Git his
 - No anti-flattery line in `context/AGENTS.md`: a comparison found no flattery to fix. `context/chat.md` has one, along with humor and swearing, because chat output does not reach colleagues.
 - No standing "look for a much cheaper route" line. It was added and removed the same day without a test, because it overlapped other guidance. Bring it back if agents build heavy solutions without mentioning an obvious cheaper one.
 - Agents use only the models their harness offers. In test runs both Opus and Astra searched the machine for other AI tools, during a council and once while writing copy, and one checked another tool's credentials file.
+- The audio line exists because Codex keeps every clip an agent plays in its history as uncompressed audio. In December 2026 sessions in two projects compacted over and over (4 and 12 times within minutes) at roughly 65 to 90 MB of history, once with the token window less than half full. Each compaction trimmed to just under that size, so the next clip triggered another. The size limit is inferred from session logs, not documented. Ten minutes is about 40 MB at the 24 kHz mono WAV that OpenAI's Sound skill uses.
 - Comment attribution is a global line, not a skill. It has to apply to every comment, comments went out without it when the skill did not load, and the line costs about what the skill's description did.
 
 ## shaping
