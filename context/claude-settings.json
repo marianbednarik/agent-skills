@@ -7,5 +7,6 @@
   },
   "workflowKeywordTriggerEnabled": false,
   "awaySummaryEnabled": false,
-  "effortLevel": "medium"
+  "effortLevel": "medium",
+  "cleanupPeriodDays": 365
 }
