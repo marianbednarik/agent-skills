@@ -33,8 +33,10 @@ def toml_value(v):
         return "true" if v else "false"
     if isinstance(v, (int, float, str)):
         return json.dumps(v)
-    if isinstance(v, list) and not any(isinstance(x, dict) for x in v):
+    if isinstance(v, list):
         return "[" + ", ".join(toml_value(x) for x in v) + "]"
+    if isinstance(v, dict):  # inside a list, as in [[skills.config]]
+        return "{" + ", ".join(f"{toml_key(k)} = {toml_value(x)}" for k, x in v.items()) + "}"
     raise TypeError(f"unsupported TOML value: {v!r}")
 
 def dump_toml(table, path=()):

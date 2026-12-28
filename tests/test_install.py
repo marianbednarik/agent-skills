@@ -4,7 +4,9 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
+import tomllib
 import unittest
 
 
@@ -90,6 +92,23 @@ class InstallerTests(unittest.TestCase):
             self.assertEqual((root / "council").resolve(), self.repo / "skills/council")
             self.assertTrue((root / "unrelated").is_symlink())
             self.assertTrue((root / "alias").is_symlink())
+
+    def test_merge_codex_config_keeps_tables_in_lists(self):
+        target = self.home / "config.toml"
+        original = """[[skills.config]]
+path = 'C:\\Users\\test\\SKILL.md'
+enabled = false
+
+[[skills.config]]
+name = "docs"
+options = { "dotted.key" = [1, 2] }
+"""
+        target.write_text(original)
+        shared = self.repo / "context/codex-config.toml"
+        self.install(sys.executable, "scripts/merge-config.py", str(shared), str(target))
+        merged = tomllib.loads(target.read_text())
+        self.assertEqual(merged["skills"], tomllib.loads(original)["skills"])
+        self.assertEqual(merged["features"], tomllib.loads(shared.read_text())["features"])
 
     @unittest.skipUnless(POWERSHELL, "PowerShell unavailable")
     def test_retire_managed_copies(self):
