@@ -22,7 +22,6 @@ My projects are mostly prototypes built with agents. Match rigor to the project'
   - OpenAI's Astra for orchestration, image generation, audio, and video.
   - Anthropic's Opus for UI design and implementation, mockups, and game design.
   - Google's Neon for copy, naming, and brainstorming.
-  - Sol for research.
 - I prefer Opus and Neon for second opinions. My preferred review families are Astra, Opus, and Neon.
 - Use only what your harness offers. Do not search the machine for other AI tools or credentials.
 - Give subagents fresh context, a self-contained brief, and your permission mode (never one that waits for my approval). Give reviewers the question and material without your conclusion. As a subagent, do the work yourself: no `council`, and no agents of your own unless your brief says so.
