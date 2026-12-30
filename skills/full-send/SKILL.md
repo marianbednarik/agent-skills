@@ -23,7 +23,7 @@ Run the relevant checks CI runs. If you cannot prove the change, do not merge it
 
 Get every change independently reviewed except purely explanatory documentation. Instructions and configuration that change behavior count, even in Markdown.
 
-Use one fresh reviewer from another model family by default. Use several when the change is large or a mistake would be costly or hard to undo: authorization, stored data, concurrency, public interfaces, agent permissions. Follow `council` for the brief, findings, and round limits either way.
+Use one fresh reviewer from another model family by default. Use the thorough review rule in `council` when the change is large or a mistake would be costly or hard to undo (authorization, stored data, concurrency, public interfaces, agent permissions). Follow `council` for the brief, findings, and round limits either way.
 
 If only your own family is available, one fresh reviewer from it counts for ordinary changes, and the report says so. Leave the costly or hard-to-undo ones open for the user. Your own review never counts, and neither does one that did not finish.
 

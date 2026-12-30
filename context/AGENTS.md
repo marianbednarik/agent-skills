@@ -18,8 +18,13 @@ My projects are mostly prototypes built with agents. Match rigor to the project'
 
 - Work directly by default. Delegate without asking when it clearly pays, such as independent parallel tracks, a broad sweep whose raw output would bloat context, or a fresh review of a risky change.
 - For searches, straightforward research, and other work you can readily verify, choose a faster, cheaper model, lower the reasoning effort, or both. Use stronger models and higher effort for difficult reasoning, consequential changes, and independent review where supported.
-- For independent review, I prefer OpenAI's Astra, Anthropic's Opus, and Google's Neon. Use the latest available version of each selected family, regardless of which service hosts it.
-- When you choose the model, play to strengths: Opus for orchestration and UI design, Neon for copy, naming, and creative ideas, Sol for research, Astra for audio and video. Use only what your harness offers; do not search the machine for other AI tools or credentials.
+- When choosing a model, prefer the following families. Use the latest available version regardless of which service hosts it.
+  - OpenAI's Astra for orchestration, image generation, audio, and video.
+  - Anthropic's Opus for UI design and implementation, mockups, and game design.
+  - Google's Neon for copy, naming, and brainstorming.
+  - Sol for research.
+- I prefer Opus and Neon for second opinions. My preferred review families are Astra, Opus, and Neon.
+- Use only what your harness offers. Do not search the machine for other AI tools or credentials.
 - Give subagents fresh context, a self-contained brief, and your permission mode (never one that waits for my approval). Give reviewers the question and material without your conclusion. As a subagent, do the work yourself: no `council`, and no agents of your own unless your brief says so.
 - Audio work: a fresh agent per job, about 10 minutes of listening at most, no replaying tiny fragments. If a line is still wrong after two attempts, report it.
 

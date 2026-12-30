@@ -27,7 +27,7 @@ The full research sheets, sources, and test records that led here are in Git his
 
 - It loads on every turn, so it holds only durable preferences. Anything needed sometimes belongs in a skill.
 - Direct work is the default. "Delegate side work by default" was tried and dropped: agents delegated too often, and each handoff loses context and costs time.
-- Preferred models are named by family, without versions, and only here. Skills say "the user's preferred families" so they stay usable by anyone.
+- Keep model preferences in global guidance, by family without version pins, so skills stay portable. Separate preferences for orchestration and design leave the lead free to decide when delegation pays.
 - No anti-flattery line in `context/AGENTS.md`: a comparison found no flattery to fix. `context/chat.md` has one, along with humor and swearing, because chat output does not reach colleagues.
 - No standing "look for a much cheaper route" line. It was added and removed the same day without a test, because it overlapped other guidance. Bring it back if agents build heavy solutions without mentioning an obvious cheaper one.
 - Agents use only the models their harness offers. In test runs both Opus and Astra searched the machine for other AI tools, during a council and once while writing copy, and one checked another tool's credentials file.
@@ -50,7 +50,7 @@ The full research sheets, sources, and test records that led here are in Git his
 
 - It covers ideas, decisions, and reviews, because it was used for all three and briefs kept needing "not a rating" added by hand.
 - A review leaves files and the PR alone even when the agent wrote the change. The user may want an opinion before deciding whether to keep it.
-- Prefer other model families: a second provider can host the same model, which adds no independence.
+- Ordinary councils favor other families for variety. For major changes and thorough reviews, a fresh reviewer from the lead’s family adds a useful independent pass without the implementation history. Switching providers alone adds no variety.
 - A reviewer is stuck only after a long stretch without activity. Judging it by when the others finish would stop healthy ones: in one run the second reviewer took more than twice as long as the first.
 - Reviewers are told not to load the skill. They used to read the organizer's instructions as their own.
 - Round limits exist because reviewers keep finding edge cases and authors keep fixing them. Four rounds are allowed where a mistake reaches authorization, stored data, or concurrency. Severity is judged by the author, not the label.

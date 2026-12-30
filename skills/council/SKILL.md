@@ -13,11 +13,12 @@ Report in chat. Leave files, commits, and the PR untouched, even if you wrote th
 
 ## Pick models
 
-Honor an explicit choice, including a single named model. If one is unavailable, report it and leave that slot unfilled. Otherwise choose from what the harness itself can run.
+Your own assessment never fills a reviewer slot. Honor the user's choice of reviewers, even a single model. Leave unavailable named slots open and explain why. Otherwise choose from the harness using the user's model preferences.
 
-- Prefer two different families other than your own, starting with the user's preferred ones, even if one service hosts them all. If only one other family is available, use it alone.
-- If only your own family is available, use one fresh model, not two, and say it shares your family. If none is, do it yourself and say it was not independent.
-- When several providers offer the same models, spread usage across separate allowances.
+- For a large change, a thorough review, or a final review of a whole implementation, start one fresh reviewer from each of the user's three preferred review families. Include your own family when it is one of them. If a family is unavailable, report the empty slot and run only the remaining preferred families.
+- For ordinary councils, prefer two other families. Choose them for their strengths on this task. If only one other family is available, use it alone.
+- If only your family is available, use one fresh agent and disclose that. If no agents are available, do the work yourself and say it lacked independent review.
+- Spread usage across providers with separate allowances when they offer the same models.
 
 Run them in parallel with fresh context. Use high reasoning effort for decisions and reviews where supported. Disclose substitutions and any model you couldn't verify ran.
 
